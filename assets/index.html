@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Passa de Pobre BR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  background:#0b0b0b;
+  color:#00ff88;
+  font-family:Arial;
+  text-align:center;
+}
+button{
+  width:90%;
+  padding:16px;
+  margin:10px;
+  background:#111;
+  color:#00ff88;
+  border:2px solid #00ff88;
+  border-radius:12px;
+  font-size:17px;
+}
+</style>
+</head>
+<body>
+
+<h2>PASSA DE POBRE BR</h2>
+<p>Launcher de jogos</p>
+
+<button onclick="openWinlator()">Abrir Winlator</button>
+<button onclick="go('https://play.geforcenow.com')">Streaming</button>
+
+<script>
+function openWinlator(){
+  location.href="intent://#Intent;package=com.winlator;end";
+}
+function go(url){
+  window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
