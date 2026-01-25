@@ -4,74 +4,48 @@
 <meta charset="UTF-8">
 <title>Passa de Pobre BR</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
 
 <style>
 body{
   background:#0b0b0b;
   color:#00ff88;
-  font-family:Arial, sans-serif;
+  font-family:Arial;
   text-align:center;
-  margin:0;
-  padding:0;
 }
-
-h1{
-  margin-top:20px;
-}
-
-h3{
-  margin-top:30px;
-}
-
 button{
   width:90%;
   padding:16px;
-  margin:10px auto;
-  display:block;
+  margin:10px;
   background:#111;
   color:#00ff88;
   border:2px solid #00ff88;
   border-radius:12px;
   font-size:17px;
 }
-
-button:active{
-  background:#00ff88;
-  color:#000;
-}
-
-.small{
-  font-size:13px;
-  opacity:0.7;
-}
 </style>
 </head>
-
 <body>
 
-<h1>PASSA DE POBRE BR</h1>
-<p class="small">Launcher simples para jogos no Android</p>
+<h2>PASSA DE POBRE BR</h2>
+<p>Launcher de jogos</p>
 
 <h3>🎮 Jogos Instalados</h3>
-<button onclick="openWinlator()">Euro Truck Simulator 2</button>
-<button onclick="openWinlator()">GTA IV Lite</button>
+<button onclick="openWinlator()">Abrir Winlator</button>
 
 <h3>☁️ Streaming</h3>
-<button onclick="openUrl('https://play.geforcenow.com')">
-Steam / Epic Games
-</button>
-
-<button onclick="openUrl('https://www.boosteroid.com')">
-Boosteroid
-</button>
+<button onclick="go('https://play.geforcenow.com')">GeForce NOW</button>
 
 <script>
-function openWinlator(){
-  location.href = "intent://#Intent;package=com.winlator;end";
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
 }
 
-function openUrl(url){
-  window.open(url, "_blank");
+function openWinlator(){
+  location.href="intent://#Intent;package=com.winlator;end";
+}
+function go(url){
+  window.open(url,'_blank');
 }
 </script>
 
