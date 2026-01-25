@@ -1,0 +1,34 @@
+package com.passapobrebr;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.LinearLayout;
+
+public class MainActivity extends Activity {
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+
+        Button local = new Button(this);
+        local.setText("Jogos Instalados");
+        local.setOnClickListener(v ->
+            startActivity(new Intent(this, LocalGamesActivity.class))
+        );
+
+        Button stream = new Button(this);
+        stream.setText("Streaming FPS");
+        stream.setOnClickListener(v ->
+            startActivity(new Intent(this, StreamActivity.class))
+        );
+
+        layout.addView(local);
+        layout.addView(stream);
+        setContentView(layout);
+    }
+}
